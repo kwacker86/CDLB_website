@@ -951,27 +951,6 @@ span.flatpickr-weekday { color: var(--brown-lt); }
 .btn-submit:hover { background: transparent; color: var(--brown); }
 .btn-submit:disabled { opacity: 0.55; cursor: default; }
 
-.booking-confirmation {
-  max-width: 640px;
-  margin: 0 auto;
-  text-align: center;
-  padding: 3rem 2.2rem;
-  border: 1px solid rgba(101,67,33,0.25);
-  background: rgba(245,240,232,0.6);
-}
-.booking-confirmation[hidden] { display: none; }
-.booking-confirmation p {
-  font-family: var(--serif);
-  font-size: 1.15rem;
-  line-height: 1.85;
-  color: var(--brown-lt);
-}
-.booking-confirmation p.booking-confirmation-notice {
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(101,67,33,0.2);
-}
-
 /* ─── About Us ──────────────────────────────────────────── */
 .about-block {
   max-width: 1000px;
@@ -1228,14 +1207,6 @@ footer p {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.privacy-consent-error {
-  font-family: var(--sans);
-  font-size: 0.8rem;
-  color: #b33;
-  padding-left: 1.75rem;
-}
-.privacy-consent-error[hidden] { display: none; }
-
 /* ─── Privacy Policy page ────────────────────────────────── */
 body.policy-body {
   position: relative;
