@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
-  <link rel="stylesheet" href="css/style.css?v=41" />
+  <link rel="stylesheet" href="css/style.css?v=42" />
   <style>#privacyConsent{display:inline-block!important}</style>
 </head>
 <body>
@@ -306,10 +306,12 @@
       <p class="section-sub">Send us a request and we'll get back to you with availability and pricing for your stay.</p>
     </div>
 
-    <form id="bookingForm" class="booking-form" action="https://formsubmit.co/ajax/info@casadellupinobianco.com" method="POST" novalidate>
+    <form id="bookingForm" class="booking-form" action="https://formsubmit.co/info@casadellupinobianco.com" method="POST">
       <input type="hidden" name="_subject" value="New booking request — Casa del Lupino Bianco" />
       <input type="hidden" name="_template" value="table" />
       <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_next" value="https://www.casadellupinobianco.com/booking-confirmation.html" />
+      <input type="text" name="_honey" value="" style="display:none" tabindex="-1" autocomplete="off" />
 
       <div class="form-section">
         <div class="date-picker-container" id="datePickerContainer">
@@ -403,19 +405,14 @@
 
       <div class="privacy-consent">
         <label class="privacy-consent-label">
-          <input type="checkbox" id="privacyConsent" style="display:inline-block;-webkit-appearance:checkbox;appearance:checkbox;flex-shrink:0;width:1rem;height:1rem;margin-top:0.25rem;cursor:pointer;" />
+          <input type="checkbox" id="privacyConsent" name="Privacy Consent" value="Accepted" required style="display:inline-block;-webkit-appearance:checkbox;appearance:checkbox;flex-shrink:0;width:1rem;height:1rem;margin-top:0.25rem;cursor:pointer;" />
           <span>I have read and accept the <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a> and consent to my personal data being processed for the purpose of this booking request.</span>
         </label>
-        <p class="privacy-consent-error" id="privacyConsentError" hidden>You must accept the Privacy Policy to submit a booking request.</p>
       </div>
 
       <button type="submit" class="btn-submit">Request Booking</button>
     </form>
 
-    <div class="booking-confirmation" id="bookingConfirmation" hidden>
-      <p id="bookingConfirmationText"></p>
-      <p class="booking-confirmation-notice">This is a booking request only and does not constitute a confirmed reservation. We will contact you within 24&ndash;48 hours to confirm availability and pricing.</p>
-    </div>
   </section>
 
   <!-- ACTIVITIES -->

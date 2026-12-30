@@ -377,26 +377,9 @@ function formatDisplayDate(date) {
   return `${date.getDate()} ${MONTH_NAMES[date.getMonth()]} ${date.getFullYear()}`;
 }
 
-function formatBookingDateRange(checkinISO, checkoutISO) {
-  const ci = new Date(`${checkinISO}T00:00:00`);
-  const co = new Date(`${checkoutISO}T00:00:00`);
-  const sameYear = ci.getFullYear() === co.getFullYear();
-  const ciLabel = `${ci.getDate()} ${MONTH_NAMES[ci.getMonth()]}` + (sameYear ? '' : ` ${ci.getFullYear()}`);
-  const coLabel = `${co.getDate()} ${MONTH_NAMES[co.getMonth()]} ${co.getFullYear()}`;
-  return `${ciLabel} – ${coLabel}`;
-}
-
 const checkinHidden       = document.getElementById('checkinDate');
 const checkoutHidden      = document.getElementById('checkoutDate');
 const bookingForm         = document.getElementById('bookingForm');
-const bookingConfirm      = document.getElementById('bookingConfirmation');
-const bookingConfirmText  = document.getElementById('bookingConfirmationText');
-const privacyConsent      = document.getElementById('privacyConsent');
-const privacyConsentError = document.getElementById('privacyConsentError');
-
-privacyConsent.addEventListener('change', () => {
-  if (privacyConsent.checked) privacyConsentError.hidden = true;
-});
 
 const dateBoxCheckin   = document.getElementById('dateBoxCheckin');
 const dateBoxCheckout  = document.getElementById('dateBoxCheckout');
@@ -642,32 +625,8 @@ bookingForm.addEventListener('submit', e => {
 
   if (!bookingForm.reportValidity()) return;
 
-  if (!privacyConsent.checked) {
-    privacyConsentError.hidden = false;
-    privacyConsentError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    return;
-  }
-
   const submitBtn = bookingForm.querySelector('.btn-submit');
   submitBtn.disabled = true;
   submitBtn.textContent = 'Sending…';
-
-  fetch(bookingForm.action, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify(Object.fromEntries(new FormData(bookingForm)))
-  })
-    .then(res => {
-      if (!res.ok) throw new Error('Request failed');
-      bookingConfirmText.textContent =
-        `Thank you for your request. We have received your inquiry for: ${formatBookingDateRange(checkinISO, checkoutISO)}. We will review availability and get back to you shortly.`;
-      bookingForm.hidden = true;
-      bookingConfirm.hidden = false;
-      bookingConfirm.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    })
-    .catch(() => {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Request Booking';
-      alert('Something went wrong sending your request. Please try again, or email us directly at info@casadellupinobianco.com.');
-    });
+  bookingForm.submit();
 });
