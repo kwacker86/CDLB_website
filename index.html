@@ -306,14 +306,7 @@
       <p class="section-sub">Send us a request and we'll get back to you with availability and pricing for your stay.</p>
     </div>
 
-    <form id="bookingForm" class="booking-form" action="https://formsubmit.co/info@casadellupinobianco.com" method="POST">
-      <input type="hidden" name="_subject" value="New booking request — Casa del Lupino Bianco" />
-      <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_captcha" value="false" />
-      <input type="hidden" name="_next" value="https://www.casadellupinobianco.com/booking-confirmation.html" />
-      <input type="hidden" name="_replyto" id="bookingReplyTo" />
-      <input type="text" name="_honey" value="" style="display:none" tabindex="-1" autocomplete="off" />
-
+    <form id="bookingForm" class="booking-form" action="mailto:info@casadellupinobianco.com" method="POST" enctype="text/plain">
       <div class="form-section">
         <div class="date-picker-container" id="datePickerContainer">
           <div class="date-picker-row" id="datePickerRow">
@@ -411,7 +404,8 @@
         </label>
       </div>
 
-      <button type="submit" class="btn-submit">Request Booking</button>
+      <button type="submit" class="btn-submit">Create Booking Email</button>
+      <p class="field-hint" id="bookingEmailNotice" aria-live="polite">This opens your email app with the booking details. Please review and send the email to complete your request.</p>
     </form>
 
   </section>
@@ -601,6 +595,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-  <script src="js/main.js?v=32"></script>
+  <script src="js/main.js?v=33"></script>
 </body>
 </html>

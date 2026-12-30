@@ -627,8 +627,50 @@ bookingForm.addEventListener('submit', e => {
 
   const submitBtn = bookingForm.querySelector('.btn-submit');
   submitBtn.disabled = true;
-  submitBtn.textContent = 'Sending…';
-  document.getElementById('bookingReplyTo').value =
-    document.getElementById('email').value;
-  bookingForm.submit();
+  submitBtn.textContent = 'Opening Email…';
+
+  const formData = new FormData(bookingForm);
+  const lines = [
+    'Check-in Date',
+    formData.get('Check-in Date') || 'Not provided',
+    '',
+    'Check-out Date',
+    formData.get('Check-out Date') || 'Not provided',
+    '',
+    'Number of Guests',
+    formData.get('Number of Guests') || 'Not provided',
+    '',
+    'Pets',
+    formData.get('Pets') || 'Not provided',
+    '',
+    'First Name',
+    formData.get('First Name') || 'Not provided',
+    '',
+    'Last Name',
+    formData.get('Last Name') || 'Not provided',
+    '',
+    'Email Address',
+    formData.get('Email Address') || 'Not provided',
+    '',
+    'Phone Number',
+    formData.get('Phone Number') || 'Not provided',
+    '',
+    'Country of Residence',
+    formData.get('Country of Residence') || 'Not provided',
+    '',
+    'Message',
+    formData.get('Message') || 'Not provided',
+    '',
+    'Privacy Consent',
+    formData.get('Privacy Consent') || 'Not provided'
+  ];
+
+  const subject = encodeURIComponent('New booking request — Casa del Lupino Bianco');
+  const body = encodeURIComponent(lines.join('\n'));
+  window.location.href = `mailto:info@casadellupinobianco.com?subject=${subject}&body=${body}`;
+
+  document.getElementById('bookingEmailNotice').textContent =
+    'Your email app should now open with the booking details. Please review and send the email to complete your request.';
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'Create Booking Email';
 });
