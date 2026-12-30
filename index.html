@@ -306,11 +306,12 @@
       <p class="section-sub">Send us a request and we'll get back to you with availability and pricing for your stay.</p>
     </div>
 
-    <form id="bookingForm" class="booking-form" action="https://formsubmit.co/ajax/info@casadellupinobianco.com" method="POST">
+    <form id="bookingForm" class="booking-form" action="https://formsubmit.co/info@casadellupinobianco.com" method="POST">
       <input type="hidden" name="_subject" value="New booking request — Casa del Lupino Bianco" />
       <input type="hidden" name="_template" value="table" />
       <input type="hidden" name="_captcha" value="false" />
       <input type="hidden" name="_next" value="https://www.casadellupinobianco.com/booking-confirmation.html" />
+      <input type="hidden" name="_replyto" id="bookingReplyTo" />
       <input type="text" name="_honey" value="" style="display:none" tabindex="-1" autocomplete="off" />
 
       <div class="form-section">
@@ -600,6 +601,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-  <script src="js/main.js?v=31"></script>
+  <script src="js/main.js?v=32"></script>
 </body>
 </html>

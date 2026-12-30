@@ -628,26 +628,7 @@ bookingForm.addEventListener('submit', e => {
   const submitBtn = bookingForm.querySelector('.btn-submit');
   submitBtn.disabled = true;
   submitBtn.textContent = 'Sending…';
-
-  const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 60000);
-
-  fetch(bookingForm.action, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify(Object.fromEntries(new FormData(bookingForm))),
-    signal: controller.signal,
-    keepalive: true
-  })
-    .then(res => {
-      if (!res.ok) throw new Error('Request failed');
-      window.location.href = 'https://www.casadellupinobianco.com/booking-confirmation.html';
-    })
-    .catch(() => {
-      window.clearTimeout(timeout);
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Request Booking';
-      alert('The request could not be confirmed as sent. Please try again, or email us directly at info@casadellupinobianco.com.');
-    })
-    .finally(() => window.clearTimeout(timeout));
+  document.getElementById('bookingReplyTo').value =
+    document.getElementById('email').value;
+  bookingForm.submit();
 });
