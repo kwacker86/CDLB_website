@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
-  <link rel="stylesheet" href="css/style.css?v=43" />
+  <link rel="stylesheet" href="css/style.css?v=44" />
 </head>
 <body>
 
@@ -403,7 +403,10 @@
         </label>
       </div>
 
-      <button type="submit" class="btn-submit">Create Booking Email</button>
+      <div class="submit-button-wrap" id="submitButtonWrap" tabindex="0" aria-describedby="privacyButtonNotice">
+        <button type="submit" class="btn-submit" disabled>Create Booking Email</button>
+        <span class="submit-button-notice" id="privacyButtonNotice" role="tooltip">Please accept the Privacy Policy before creating the booking email.</span>
+      </div>
       <p class="field-hint" id="bookingEmailNotice" aria-live="polite">This opens your email app with the booking details. Please review and send the email to complete your request.</p>
     </form>
 
@@ -594,6 +597,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-  <script src="js/main.js?v=33"></script>
+  <script src="js/main.js?v=34"></script>
 </body>
 </html>

@@ -380,6 +380,32 @@ function formatDisplayDate(date) {
 const checkinHidden       = document.getElementById('checkinDate');
 const checkoutHidden      = document.getElementById('checkoutDate');
 const bookingForm         = document.getElementById('bookingForm');
+const privacyConsent      = document.getElementById('privacyConsent');
+const submitButtonWrap    = document.getElementById('submitButtonWrap');
+const submitButton        = bookingForm.querySelector('.btn-submit');
+
+function updateSubmitButton() {
+  const enabled = privacyConsent.checked;
+  submitButton.disabled = !enabled;
+  submitButtonWrap.classList.toggle('is-enabled', enabled);
+  submitButtonWrap.tabIndex = enabled ? -1 : 0;
+  submitButtonWrap.classList.remove('is-visible');
+}
+
+privacyConsent.addEventListener('change', updateSubmitButton);
+submitButtonWrap.addEventListener('click', () => {
+  if (privacyConsent.checked) return;
+  submitButtonWrap.classList.add('is-visible');
+});
+submitButtonWrap.addEventListener('pointerleave', () => {
+  submitButtonWrap.classList.remove('is-visible');
+});
+document.addEventListener('click', e => {
+  if (!submitButtonWrap.contains(e.target)) {
+    submitButtonWrap.classList.remove('is-visible');
+  }
+});
+updateSubmitButton();
 
 const dateBoxCheckin   = document.getElementById('dateBoxCheckin');
 const dateBoxCheckout  = document.getElementById('dateBoxCheckout');
@@ -625,9 +651,8 @@ bookingForm.addEventListener('submit', e => {
 
   if (!bookingForm.reportValidity()) return;
 
-  const submitBtn = bookingForm.querySelector('.btn-submit');
-  submitBtn.disabled = true;
-  submitBtn.textContent = 'Opening Email…';
+  submitButton.disabled = true;
+  submitButton.textContent = 'Opening Email…';
 
   const formData = new FormData(bookingForm);
   const lines = [
@@ -671,6 +696,6 @@ bookingForm.addEventListener('submit', e => {
 
   document.getElementById('bookingEmailNotice').textContent =
     'Your email app should now open with the booking details. Please review and send the email to complete your request.';
-  submitBtn.disabled = false;
-  submitBtn.textContent = 'Create Booking Email';
+  submitButton.disabled = !privacyConsent.checked;
+  submitButton.textContent = 'Create Booking Email';
 });
